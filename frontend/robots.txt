@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+
+# Block admin and API paths
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/
+Disallow: /callback
+Disallow: /im/
+
+# Block app/private routes
+Disallow: /chat
+Disallow: /message
+Disallow: /backpack
+Disallow: /tokens-history
+Disallow: /auto-greeting
+Disallow: /blocked-accounts
+Disallow: /pay-result
+Disallow: /report
+Disallow: /forbid
+Disallow: /payment/
+
+Sitemap: https://sexyog.pages.dev/sitemap.xml

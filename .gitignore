@@ -1,0 +1,21 @@
+node_modules/
+backend/node_modules/
+backend/.env
+backend/data/db.json
+.DS_Store
+npm-debug.log*
+
+# wrangler files
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+!.env.example
+test.img/
+screenshots/
+logos.zip
+wrangler.jsonc.bak
+frontend/missing.txt
+frontend/urls.txt
+frontend/dl.sh
+frontend/dl2.sh

@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seuxhub Admin</title>
+  <meta name="color-scheme" content="dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-a"></div>
+  <div class="bg-glow bg-glow-b"></div>
+
+  <div id="loginView" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-mark">
+        <span class="brand-dot"></span>
+        <span class="brand-name">Seuxhub</span>
+      </div>
+      <p class="eyebrow">Control room</p>
+      <h1>Admin panel</h1>
+      <p class="muted login-copy">Only the authorized admin can sign in. We’ll send a one-time code to the admin Gmail account.</p>
+
+      <div class="admin-email-box">
+        <span class="admin-email-label">Admin account</span>
+        <span class="admin-email-value">exucoder@gmail.com</span>
+      </div>
+
+      <div id="otpRequestStep">
+        <button id="sendOtpBtn" class="btn btn-primary btn-full">Send OTP code</button>
+      </div>
+
+      <div id="otpVerifyStep" class="hidden">
+        <label class="field">
+          <span>One-time code</span>
+          <input id="otpInput" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter 6-digit code" maxlength="6" />
+        </label>
+        <button id="verifyOtpBtn" class="btn btn-primary btn-full">Verify &amp; sign in</button>
+        <button id="resendOtpBtn" class="btn btn-ghost btn-full" style="margin-top:10px">Resend code</button>
+      </div>
+
+      <p id="loginError" class="form-error" aria-live="polite"></p>
+      <p id="loginInfo" class="form-msg" aria-live="polite"></p>
+      <p class="tiny muted">OTP is sent to the admin email and expires in 10 minutes.</p>
+    </div>
+  </div>
+
+  <div id="appView" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-mark">
+          <span class="brand-dot"></span>
+          <span class="brand-name">Seuxhub</span>
+        </div>
+        <p class="sidebar-sub">Admin</p>
+      </div>
+
+      <nav class="nav" id="nav">
+        <button class="nav-item active" data-page="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="users">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Users</span>
+        </button>
+        <button class="nav-item" data-page="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4M12 17h.01"/><path d="M10.3 4.5l-7.4 12.8A2 2 0 0 0 4.6 20h14.8a2 2 0 0 0 1.7-2.7l-7.4-12.8a2 2 0 0 0-3.4 0z"/></svg>
+          <span>Reports</span>
+        </button>
+        <button class="nav-item" data-page="messages">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Messages</span>
+        </button>
+        <button class="nav-item" data-page="transactions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/><path d="M7 7v10"/></svg>
+          <span>Transactions</span>
+        </button>
+        <button class="nav-item" data-page="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>
+          <span>Payment Orders</span>
+        </button>
+        <button class="nav-item" data-page="blocks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M7 7l10 10"/></svg>
+          <span>Blocks</span>
+        </button>
+        <button class="nav-item" data-page="wallets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18v10H3z"/><path d="M16 12h2"/></svg>
+          <span>Wallets</span>
+        </button>
+        <button class="nav-item" data-page="creators">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="3.5"/><path d="M20 8v6"/><path d="M23 11h-6"/></svg>
+          <span>Creator Verify</span>
+        </button>
+        <button class="nav-item" data-page="withdrawals">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Withdrawals</span>
+        </button>
+        <button class="nav-item" data-page="vip-users">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.6-4.9-2.6L7.1 17.3 8 11.7 4 7.8 9.5 7z"/></svg>
+          <span>VIP Users</span>
+        </button>
+        <button class="nav-item" data-page="plans">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.6-4.9-2.6L7.1 17.3 8 11.7 4 7.8 9.5 7z"/></svg>
+          <span>Topups & VIP</span>
+        </button>
+        <button class="nav-item" data-page="config">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1 1 0 0 0 .2 1.8l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1 1 0 0 0-1.8.2 1 1 0 0 0-.2.6V21a2 2 0 0 1-4 0v-.1a1 1 0 0 0-1.8-.2 1 1 0 0 0-1.8-.2l-.1.1a2 2 0 0 1-2.8-2.8l.1-.1a1 1 0 0 0-.2-1.8 1 1 0 0 0-.6-.2H3a2 2 0 0 1 0-4h.1a1 1 0 0 0 .6-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1 1 0 0 0 1.8-.2 1 1 0 0 0 .2-.6V3a2 2 0 0 1 4 0v.1a1 1 0 0 0 1.8.2 1 1 0 0 0 1.8.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1 1 0 0 0 .2 1.8 1 1 0 0 0 .6.2H21a2 2 0 0 1 0 4h-.1a1 1 0 0 0-.5.2z"/></svg>
+          <span>Config</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="env-pill">
+          <span class="env-dot"></span>
+          <span id="envLabel">API: /api</span>
+        </div>
+        <button id="logoutBtn" class="btn btn-ghost btn-full">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="pageEyebrow">Overview</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="topbar-actions">
+          <button id="refreshBtn" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="btn-icon"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            Refresh
+          </button>
+        </div>
+      </header>
+
+      <section id="page-dashboard" class="page">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p class="stat-label">Users</p>
+            <p class="stat-value" id="statUsers">-</p>
+            <p class="stat-meta" id="statUsersMeta">total registered</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Messages</p>
+            <p class="stat-value" id="statMessages">-</p>
+            <p class="stat-meta" id="statMessagesMeta">all time</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Open reports</p>
+            <p class="stat-value" id="statReports">-</p>
+            <p class="stat-meta" id="statReportsMeta">need review</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Transactions</p>
+            <p class="stat-value" id="statTx">-</p>
+            <p class="stat-meta">wallet records</p>
+          </div>
+        </div>
+
+        <div class="panel-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Recent users</h3>
+                <p class="muted">Latest accounts in the system</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th></tr></thead>
+                <tbody id="dashUsersBody"><tr><td colspan="4" class="empty">Loading...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>System status</h3>
+                <p class="muted">Backend & feature flags</p>
+              </div>
+            </div>
+            <div class="status-list" id="statusList">
+              <div class="status-row"><span class="status-key">API</span><span class="pill pill-ok">Checking</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-users" class="page hidden">
+        <div class="panel">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h3>Users</h3>
+              <p class="muted">Search, review, and manage accounts</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <div class="search-wrap">
+                <input id="userSearch" class="input" type="search" placeholder="Search name, email, id..." />
+              </div>
+              <button id="addUserBtn" class="btn btn-secondary btn-sm">Add user</button>
+              <button id="exportUsersBtn" class="btn btn-ghost btn-sm">Export CSV</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Tokens</th><th>Created</th><th>Actions</th></tr></thead>
+              <tbody id="usersBody"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-reports" class="page hidden">
+        <div class="panel">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h3>Reports</h3>
+              <p class="muted">Review abuse reports and update status</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <select id="reportFilter" class="input" style="width:auto;min-width:140px">
+                <option value="all">All statuses</option>
+                <option value="open">Open</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Target</th><th>Reason</th><th>Reporter</th><th>Status</th><th>Created</th><th>Action</th></tr></thead>
+              <tbody id="reportsBody"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-messages" class="page hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Messages</h3>
+              <p class="muted">Recent messages across conversations (admin view)</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>From</th><th>To</th><th>Type</th><th>Message</th><th>Time</th></tr></thead>
+              <tbody id="messagesBody"><tr><td colspan="5" class="empty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-transactions" class="page hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Transactions</h3>
+              <p class="muted">Wallet/token/payment records</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>ID</th><th>User</th><th>Type</th><th>Amount</th><th>Created</th></tr></thead>
+              <tbody id="txBody"><tr><td colspan="5" class="empty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-orders" class="page hidden">
+        <div class="panel">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h3>Payment Orders</h3>
+              <p class="muted">Gateway orders (NagorikPay / aamarPay / manual)</p>
+            </div>
+            <button id="refreshOrdersBtn" class="btn btn-secondary btn-sm">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Order</th><th>User</th><th>Provider</th><th>Amount</th><th>Status</th><th>Created</th><th>Action</th></tr></thead>
+              <tbody id="ordersBody"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-blocks" class="page hidden">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Blocks</h3>
+              <p class="muted">User block relationships</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Block ID</th><th>User</th><th>Blocked User</th><th>Created</th><th>Action</th></tr></thead>
+              <tbody id="blocksBody"><tr><td colspan="5" class="empty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-wallets" class="page hidden">
+        <div class="panel">
+          <div class="panel-head panel-head-row">
+            <div><h3>Wallets</h3><p class="muted">User token balances and wallet ledger</p></div>
+            <button id="adjustWalletBtn" class="btn btn-secondary btn-sm">Adjust wallet</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table"><thead><tr><th>User</th><th>Email</th><th>Role</th><th>Tokens</th></tr></thead>
+            <tbody id="walletsBody"><tr><td colspan="4" class="empty">Loading...</td></tr></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-creators" class="page hidden">
+        <div class="panel">
+          <div class="panel-head panel-head-row">
+            <div><h3>Creator verification</h3><p class="muted">Review female creator applications (photo + voice). Only admin can approve.</p></div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <select id="creatorStatusFilter" class="btn btn-secondary btn-sm" style="padding:8px 10px">
+                <option value="">All</option>
+                <option value="pending" selected>Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+              </select>
+              <button id="refreshCreatorsBtn" class="btn btn-secondary btn-sm">Refresh</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="table"><thead><tr><th>Creator</th><th>Country/Age</th><th>Photo</th><th>Voice</th><th>Pricing</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="creatorsBody"><tr><td colspan="7" class="empty">Loading...</td></tr></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-withdrawals" class="page hidden">
+        <div class="panel">
+          <div class="panel-head panel-head-row">
+            <div><h3>Creator Withdrawals</h3><p class="muted">Redeem requests (min 50 coins). Send money via bKash/Nagad/Rocket then mark paid.</p></div>
+            <button id="refreshWithdrawalsBtn" class="btn btn-secondary btn-sm">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table"><thead><tr><th>Creator</th><th>Method/Account</th><th>Coins</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody id="withdrawalsBody"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-vip-users" class="page hidden">
+        <div class="panel">
+          <div class="panel-head panel-head-row">
+            <div><h3>VIP Users</h3><p class="muted">VIP pass subscriptions/members</p></div>
+            <button id="addVipUserBtn" class="btn btn-secondary btn-sm">Add VIP user</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table"><thead><tr><th>User</th><th>Plan</th><th>Price</th><th>Status</th><th>Expires</th><th>Action</th></tr></thead>
+            <tbody id="vipUsersBody"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-plans" class="page hidden">
+        <div class="panel-grid">
+          <div class="panel">
+            <div class="panel-head panel-head-row">
+              <div>
+                <h3>Billing rate</h3>
+                <p class="muted">Set amount charged per minute (token minutes)</p>
+              </div>
+              <button id="saveBillingBtn" class="btn btn-primary btn-sm">Save rate</button>
+            </div>
+            <div class="config-grid">
+              <label class="field">
+                <span>Rate (tokens per minute)</span>
+                <input id="billingRate" class="input" type="number" min="0" step="0.01" placeholder="1" />
+              </label>
+              <label class="field">
+                <span>Unit</span>
+                <input id="billingUnit" class="input" type="text" placeholder="token minutes" />
+              </label>
+            </div>
+            <p class="tiny muted" style="margin-top:10px">Example: 10 = 10 tokens per minute.</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head panel-head-row">
+              <div>
+                <h3>VIP pass</h3>
+                <p class="muted">Configure VIP pass and benefits</p>
+              </div>
+              <button id="saveVipBtn" class="btn btn-primary btn-sm">Save VIP</button>
+            </div>
+            <div class="config-grid">
+              <label class="field">
+                <span>VIP name</span>
+                <input id="vipName" class="input" type="text" placeholder="VIP Pass" />
+              </label>
+              <label class="field">
+                <span>Price</span>
+                <input id="vipPrice" class="input" type="number" min="0" step="0.01" placeholder="0" />
+              </label>
+              <label class="field">
+                <span>Currency</span>
+                <input id="vipCurrency" class="input" type="text" placeholder="BDT" />
+              </label>
+              <label class="field">
+                <span>Duration (days)</span>
+                <input id="vipDays" class="input" type="number" min="1" step="1" placeholder="30" />
+              </label>
+              <label class="field field-toggle">
+                <span>VIP enabled</span>
+                <label class="switch"><input id="vipEnabled" type="checkbox"><i></i></label>
+              </label>
+            </div>
+            <label class="field" style="margin-top:14px">
+              <span>Benefits (one per line)</span>
+              <textarea id="vipBenefits" class="input" rows="5" placeholder="Priority matching&#10;VIP badge"></textarea>
+            </label>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:16px">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h3>Top-up packages</h3>
+              <p class="muted">Add token top-up packages and prices</p>
+            </div>
+          </div>
+          <div class="config-grid" style="margin-bottom:14px">
+            <label class="field"><span>Package name</span><input id="topupName" class="input" type="text" placeholder="Starter Pack" /></label>
+            <label class="field"><span>Tokens</span><input id="topupTokens" class="input" type="number" min="0" step="1" placeholder="100" /></label>
+            <label class="field"><span>Price</span><input id="topupPrice" class="input" type="number" min="0" step="0.01" placeholder="99" /></label>
+            <label class="field"><span>Currency</span><input id="topupCurrency" class="input" type="text" placeholder="BDT" value="BDT" /></label>
+            <label class="field"><span>Bonus tokens</span><input id="topupBonus" class="input" type="number" min="0" step="1" placeholder="0" /></label>
+            <label class="field"><span>Sort order</span><input id="topupSort" class="input" type="number" min="0" step="1" placeholder="0" /></label>
+          </div>
+          <button id="addTopupBtn" class="btn btn-primary btn-sm">Add top-up package</button>
+          <div class="table-wrap" style="margin-top:16px">
+            <table class="table">
+              <thead><tr><th>Name</th><th>Tokens</th><th>Price</th><th>Bonus</th><th>Active</th><th>Action</th></tr></thead>
+              <tbody id="topupsBody"><tr><td colspan="6" class="empty">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-config" class="page hidden">
+        <div class="panel">
+          <div class="panel-head panel-head-row">
+            <div>
+              <h3>Config</h3>
+              <p class="muted">Live app config stored in backend data store</p>
+            </div>
+            <button id="saveConfigBtn" class="btn btn-primary">Save config</button>
+          </div>
+          <div class="config-grid">
+            <label class="field">
+              <span>App name</span>
+              <input id="cfgAppName" class="input" type="text" />
+            </label>
+            <label class="field">
+              <span>Version</span>
+              <input id="cfgVersion" class="input" type="text" />
+            </label>
+            <label class="field field-toggle">
+              <span>Video chat enabled</span>
+              <label class="switch"><input id="cfgVideoChat" type="checkbox"><i></i></label>
+            </label>
+            <label class="field field-toggle">
+              <span>Random match enabled</span>
+              <label class="switch"><input id="cfgRandomMatch" type="checkbox"><i></i></label>
+            </label>
+            <label class="field field-toggle">
+              <span>Gifts enabled</span>
+              <label class="switch"><input id="cfgGifts" type="checkbox"><i></i></label>
+            </label>
+            <label class="field field-toggle">
+              <span>Payment enabled</span>
+              <label class="switch"><input id="cfgPayment" type="checkbox"><i></i></label>
+            </label>
+          </div>
+
+          <div class="payment-settings">
+            <div class="panel-head" style="margin:20px 0 12px">
+              <div>
+                <h3 style="font-size:16px;margin:0 0 4px">Payment gateway</h3>
+                <p class="muted">Select a provider and add credentials. Secrets are stored in backend config.</p>
+              </div>
+            </div>
+            <div class="config-grid">
+              <label class="field">
+                <span>Provider</span>
+                <select id="cfgPayProvider" class="input">
+                  <option value="nagorikpay">NagorikPay</option>
+                  <option value="aamarpay">aamarPay</option>
+                  <option value="manual">Manual / External link</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Mode</span>
+                <select id="cfgPayMode" class="input">
+                  <option value="sandbox">Sandbox</option>
+                  <option value="live">Live</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Currency</span>
+                <input id="cfgPayCurrency" class="input" type="text" placeholder="BDT" />
+              </label>
+            </div>
+
+            <div id="payFields-nagorikpay" class="provider-fields config-grid">
+              <label class="field">
+                <span>NagorikPay API Key</span>
+                <input id="cfgNagorikApiKey" class="input" type="password" placeholder="Brand/API key" />
+              </label>
+              <label class="field">
+                <span>NagorikPay Base URL</span>
+                <input id="cfgNagorikBaseUrl" class="input" type="text" placeholder="https://secure-pay.nagorikpay.com" />
+              </label>
+            </div>
+
+            <div id="payFields-aamarpay" class="provider-fields config-grid hidden">
+              <label class="field">
+                <span>aamarPay Store ID</span>
+                <input id="cfgAamarStoreId" class="input" type="text" placeholder="store_id" />
+              </label>
+              <label class="field">
+                <span>aamarPay Signature Key</span>
+                <input id="cfgAamarSignatureKey" class="input" type="password" placeholder="signature_key" />
+              </label>
+              <label class="field">
+                <span>aamarPay Sandbox URL</span>
+                <input id="cfgAamarSandboxUrl" class="input" type="text" placeholder="https://sandbox.aamarpay.com" />
+              </label>
+              <label class="field">
+                <span>aamarPay Live URL</span>
+                <input id="cfgAamarLiveUrl" class="input" type="text" placeholder="https://secure.aamarpay.com" />
+              </label>
+            </div>
+
+            <div id="payFields-manual" class="provider-fields config-grid hidden">
+              <label class="field">
+                <span>Manual payment URL</span>
+                <input id="cfgManualUrl" class="input" type="text" placeholder="https://..." />
+              </label>
+              <label class="field">
+                <span>Instructions</span>
+                <input id="cfgManualInstructions" class="input" type="text" placeholder="How users should pay" />
+              </label>
+            </div>
+            <p class="tiny muted" style="margin-top:10px">NagorikPay docs: nagorikpay.com/developers/docs · aamarPay docs: aamarpay.readme.io/reference/overview</p>
+          </div>
+
+          <p id="configMsg" class="form-msg" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Seuxhub admin</span>
+        <span class="muted" id="footerTime"></span>
+      </footer>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="/admin/app.js"></script>
+</body>
+</html>

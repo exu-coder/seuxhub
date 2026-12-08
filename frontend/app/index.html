@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f2ec" />
+  <meta name="description" content="Seuxhub Match & Call — meet verified creators on live video calls or start a private chat." />
+  <title>Seuxhub — Match &amp; Call</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div id="toasts" class="toast-region" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- ============================================================
+       AUTH
+  ============================================================= -->
+  <main id="authScreen" class="auth-screen">
+    <section class="auth-story" aria-labelledby="storyTitle">
+      <div class="auth-story-top">
+        <div class="brand brand--light">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-word">seuxhub<span class="brand-dot">.</span></span>
+        </div>
+        <span class="story-kicker">Match &amp; Call</span>
+      </div>
+
+      <div class="auth-story-copy">
+        <p class="eyebrow eyebrow--light">Real people. Real time.</p>
+        <h1 id="storyTitle" class="story-title">A good conversation is <em>one tap</em> away.</h1>
+        <p class="story-lead">Meet verified creators on a live video call, or start a private chat. Clear prices, no surprises.</p>
+      </div>
+
+      <div class="story-collage" aria-hidden="true">
+        <div class="story-card story-card--one">
+          <div class="story-avatar story-avatar--red">L</div>
+          <div class="story-card-copy">
+            <strong>Lina, 24</strong>
+            <span>Lisbon · Verified</span>
+          </div>
+          <span class="story-tag">12 / min</span>
+        </div>
+        <div class="story-card story-card--two">
+          <div class="story-avatar story-avatar--blue">M</div>
+          <div class="story-card-copy">
+            <strong>Mara, 27</strong>
+            <span>Berlin · Verified</span>
+          </div>
+          <span class="story-tag story-tag--blue">Chat free</span>
+        </div>
+        <div class="story-live"><span></span> Live now</div>
+      </div>
+
+      <div class="auth-story-foot">
+        <span>18+ only</span>
+        <span>Private by design</span>
+        <span>Pay by the minute</span>
+      </div>
+    </section>
+
+    <section class="auth-panel" aria-label="Account access">
+      <div class="auth-panel-inner">
+        <div class="brand brand--mobile">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-word">seuxhub<span class="brand-dot">.</span></span>
+        </div>
+
+        <div class="auth-card">
+          <header class="auth-card-head">
+            <p class="eyebrow">Welcome back</p>
+            <h2 id="authTitle">Step inside.</h2>
+            <p class="muted">Log in to discover creators, or make an account in a few seconds.</p>
+          </header>
+
+          <div class="tabs" role="tablist" aria-label="Login or register">
+            <button id="tabLogin" class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="loginPanel" data-tab="login">Log in</button>
+            <button id="tabRegister" class="tab" type="button" role="tab" aria-selected="false" aria-controls="registerPanel" data-tab="register">Create account</button>
+          </div>
+
+          <section id="loginPanel" class="auth-form-panel" role="tabpanel" aria-labelledby="tabLogin">
+            <form id="loginForm" class="form" novalidate tabindex="-1">
+              <label class="field">
+                <span>Email</span>
+                <input name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+              </label>
+              <label class="field">
+                <span>Password</span>
+                <input name="password" type="password" autocomplete="current-password" required placeholder="Your password" />
+              </label>
+              <button id="loginBtn" class="btn btn--primary btn--wide" type="submit">Log in</button>
+              <p id="loginMsg" class="form-msg" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section id="registerPanel" class="auth-form-panel" role="tabpanel" aria-labelledby="tabRegister" hidden>
+            <form id="registerForm" class="form" novalidate>
+              <div class="field-row">
+                <label class="field">
+                  <span>Name</span>
+                  <input name="name" type="text" autocomplete="name" required maxlength="60" placeholder="Your name" />
+                </label>
+                <label class="field">
+                  <span>I am</span>
+                  <select name="gender" required>
+                    <option value="male" selected>Male</option>
+                    <option value="female">Female</option>
+                    <option value="other">Other</option>
+                  </select>
+                </label>
+              </div>
+              <label class="field">
+                <span>Email</span>
+                <input name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+              </label>
+              <label class="field">
+                <span>Password</span>
+                <input name="password" type="password" autocomplete="new-password" required minlength="6" placeholder="At least 6 characters" />
+              </label>
+              <button id="registerBtn" class="btn btn--primary btn--wide" type="submit">Create account</button>
+              <p id="registerMsg" class="form-msg" role="status" aria-live="polite"></p>
+              <p class="fine-print">By continuing you confirm you are 18 or older and agree to keep conversations respectful.</p>
+            </form>
+          </section>
+        </div>
+
+        <p class="auth-footnote">Seuxhub · verified creators, transparent pricing.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       APP
+  ============================================================= -->
+  <div id="appScreen" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="./" aria-label="Seuxhub Match and Call home" id="homeLink">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span class="brand-word">seuxhub<span class="brand-dot">.</span></span>
+        </a>
+
+        <div class="topbar-actions">
+          <div class="wallet-pill" title="Wallet balance">
+            <span class="coin-dot" aria-hidden="true"></span>
+            <span id="walletBalance" aria-label="Token balance">—</span>
+            <span class="wallet-label">tokens</span>
+          </div>
+
+          <div class="user-menu-wrap">
+            <button id="userMenuBtn" class="user-chip" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="userMenu">
+              <span id="userAvatar" class="avatar avatar--tiny" data-initial="?">?</span>
+              <span id="userChipName" class="user-chip-name">You</span>
+              <svg class="icon icon--sm" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="userMenu" class="user-menu" role="menu" hidden>
+              <div class="user-menu-head">
+                <span id="menuAvatar" class="avatar avatar--small" data-initial="?">?</span>
+                <div>
+                  <strong id="menuName">You</strong>
+                  <span id="menuEmail" class="muted">Signed in</span>
+                </div>
+              </div>
+              <div class="menu-rule"></div>
+              <div class="menu-balance">
+                <span>Balance</span>
+                <strong><span id="menuWalletBalance">—</span> tokens</strong>
+              </div>
+              <button id="logoutBtn" class="menu-item" type="button" role="menuitem">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+                Log out
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main" tabindex="-1">
+      <section id="discoverScreen" class="discover" aria-labelledby="discoverTitle">
+        <div class="discover-head">
+          <div class="discover-copy">
+            <p class="eyebrow">Curated live creators</p>
+            <h1 id="discoverTitle">Choose your next <em>good conversation.</em></h1>
+            <p class="discover-lead">Verified people, clear rates. Start a video call or send a first message — you will always see the price before you connect.</p>
+          </div>
+          <div class="discover-aside">
+            <div class="discover-stat">
+              <span class="discover-stat-num" id="creatorCount">—</span>
+              <span class="discover-stat-label">creators online now</span>
+            </div>
+            <button id="matchBtn" class="btn btn--blue" type="button">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="M4 4l5 5"/></svg>
+              Surprise me
+            </button>
+          </div>
+        </div>
+
+        <div class="filterbar">
+          <label class="search-field">
+            <span class="sr-only">Search creators by name, country, or bio</span>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg>
+            <input id="searchInput" type="search" placeholder="Search by name or country" autocomplete="off" />
+          </label>
+          <label class="sort-field">
+            <span class="sr-only">Sort creators</span>
+            <select id="sortSelect">
+              <option value="recommended">Recommended</option>
+              <option value="price">Lowest call price</option>
+              <option value="chat">Free chat first</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="gridLoading" class="creator-grid" aria-hidden="true">
+          <div class="skeleton-card"><div class="skeleton skeleton-media"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line skeleton-line--short"></div><div class="skeleton skeleton-bar"></div></div>
+          <div class="skeleton-card"><div class="skeleton skeleton-media"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line skeleton-line--short"></div><div class="skeleton skeleton-bar"></div></div>
+          <div class="skeleton-card"><div class="skeleton skeleton-media"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line skeleton-line--short"></div><div class="skeleton skeleton-bar"></div></div>
+          <div class="skeleton-card"><div class="skeleton skeleton-media"></div><div class="skeleton skeleton-line"></div><div class="skeleton skeleton-line skeleton-line--short"></div><div class="skeleton skeleton-bar"></div></div>
+        </div>
+
+        <div id="gridError" class="state-card" hidden>
+          <div class="state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 8v5"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg>
+          </div>
+          <h2>We could not load creators.</h2>
+          <p id="gridErrorText">Check your connection and try again.</p>
+          <button id="retryBtn" class="btn btn--primary" type="button">Try again</button>
+        </div>
+
+        <div id="emptyState" class="state-card" hidden>
+          <div class="state-icon state-icon--blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h2 id="emptyTitle">No creators to show yet.</h2>
+          <p id="emptyText">New verified creators appear here as they come online.</p>
+          <div class="state-actions">
+            <button id="emptyRetryBtn" class="btn btn--quiet" type="button">Refresh</button>
+            <button id="emptyClearBtn" class="btn btn--blue" type="button" hidden>Clear search</button>
+          </div>
+        </div>
+
+        <div id="creatorGrid" class="creator-grid" aria-live="polite"></div>
+
+        <footer class="app-footer">
+          <span>Seuxhub Match &amp; Call</span>
+          <span>Only verified creators · 18+</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============================================================
+       CALL
+  ============================================================= -->
+  <section id="callScreen" class="call-screen" role="dialog" aria-modal="true" aria-labelledby="callName" hidden>
+    <div id="callBackdrop" class="call-backdrop" aria-hidden="true">
+      <span id="callBackdropInitial">S</span>
+    </div>
+    <video id="remoteVideo" class="call-remote" autoplay playsinline aria-label="Remote video"></video>
+    <div class="call-scrim call-scrim--top" aria-hidden="true"></div>
+    <div class="call-scrim call-scrim--bottom" aria-hidden="true"></div>
+
+    <header class="call-top">
+      <div class="call-identity">
+        <span id="callAvatar" class="avatar avatar--call" data-initial="?">?</span>
+        <div class="call-identity-copy">
+          <strong id="callName">Creator</strong>
+          <span id="callStatus" class="call-status" aria-live="polite"><span class="status-dot"></span> Preparing call</span>
+        </div>
+      </div>
+      <div class="call-meter" aria-label="Call time and cost">
+        <span id="callTimer" class="call-timer">00:00</span>
+        <span class="call-meter-divider" aria-hidden="true"></span>
+        <span class="call-cost"><span id="callCost">0</span> tokens</span>
+        <span id="callRate" class="call-rate">— / min</span>
+      </div>
+    </header>
+
+    <div id="callWaiting" class="call-waiting">
+      <div class="ring-wrap">
+        <span class="ring ring--one" aria-hidden="true"></span>
+        <span class="ring ring--two" aria-hidden="true"></span>
+        <span id="callWaitingAvatar" class="avatar avatar--hero" data-initial="?">?</span>
+      </div>
+      <h2 id="callWaitingTitle">Calling</h2>
+      <p id="callWaitingText">Waiting for them to answer…</p>
+      <span id="callWaitingRate" class="price-pill price-pill--dark">—</span>
+      <p class="call-fineprint">Billing starts when the call connects. Charged per started minute.</p>
+    </div>
+
+    <div id="localPip" class="local-pip" hidden>
+      <video id="localVideo" class="local-video" autoplay playsinline muted aria-label="Your camera"></video>
+      <span id="localPipFallback" class="local-pip-fallback" data-initial="Y" hidden>Y</span>
+      <span class="local-pip-label">You</span>
+    </div>
+
+    <div id="audioHint" class="audio-hint" hidden>
+      <button id="enableAudioBtn" class="btn btn--light btn--sm" type="button">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15 9a4 4 0 0 1 0 6"/><path d="M18 6a8 8 0 0 1 0 12"/></svg>
+        Tap to enable sound
+      </button>
+    </div>
+
+    <footer class="call-controls">
+      <div id="callControlsCaller" class="control-group">
+        <button id="muteBtn" class="call-btn" type="button" aria-label="Mute microphone" aria-pressed="false">
+          <svg class="icon icon--mic" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/></svg>
+          <svg class="icon icon--mic-off" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v5"/><path d="M15 15a3 3 0 0 1-6-2V9"/><path d="M5 10a7 7 0 0 0 10.7 6"/><path d="M19 10v1"/><path d="M12 17v5"/><path d="m3 3 18 18"/></svg>
+          <span class="call-btn-label">Mute</span>
+        </button>
+        <button id="cameraBtn" class="call-btn" type="button" aria-label="Turn camera off" aria-pressed="false">
+          <svg class="icon icon--cam" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-4v12l-7-4z"/></svg>
+          <svg class="icon icon--cam-off" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 10 22 6v12l-4-2.3"/><path d="M15 9.5V8a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1.5"/><path d="m3 3 18 18"/></svg>
+          <span class="call-btn-label">Camera</span>
+        </button>
+        <button id="hangupBtn" class="call-btn call-btn--hangup" type="button" aria-label="End call">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.6 15.3a2 2 0 0 1-.2-2.7 11.3 11.3 0 0 1 15.2 0 2 2 0 0 1-.2 2.7l-1.6 1.4a2 2 0 0 1-2.5.1l-1.7-1.2a2 2 0 0 1-.8-1.6v-1a9.3 9.3 0 0 0-2.6 0v1a2 2 0 0 1-.8 1.6l-1.7 1.2a2 2 0 0 1-2.5-.1z"/></svg>
+          <span class="call-btn-label">End</span>
+        </button>
+      </div>
+
+      <div id="callControlsIncoming" class="control-group control-group--incoming" hidden>
+        <button id="declineBtn" class="call-btn call-btn--hangup call-btn--large" type="button" aria-label="Decline call">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.6 15.3a2 2 0 0 1-.2-2.7 11.3 11.3 0 0 1 15.2 0 2 2 0 0 1-.2 2.7l-1.6 1.4a2 2 0 0 1-2.5.1l-1.7-1.2a2 2 0 0 1-.8-1.6v-1a9.3 9.3 0 0 0-2.6 0v1a2 2 0 0 1-.8 1.6l-1.7 1.2a2 2 0 0 1-2.5-.1z"/></svg>
+          <span class="call-btn-label">Decline</span>
+        </button>
+        <button id="acceptBtn" class="call-btn call-btn--accept call-btn--large" type="button" aria-label="Accept call">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4.6 8.7a2 2 0 0 1 .2-2.7 11.3 11.3 0 0 1 15.2 0 2 2 0 0 1 .2 2.7l-1.6 1.4a2 2 0 0 1-2.5.1l-1.7-1.2a2 2 0 0 1-.8-1.6v-1a9.3 9.3 0 0 0-2.6 0v1a2 2 0 0 1-.8 1.6l-1.7 1.2a2 2 0 0 1-2.5-.1z"/></svg>
+          <span class="call-btn-label">Accept</span>
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============================================================
+       CHAT DRAWER
+  ============================================================= -->
+  <div id="chatDrawer" class="drawer-wrap" hidden>
+    <div id="chatBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside class="chat-drawer" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+      <header class="chat-head">
+        <span id="chatAvatar" class="avatar avatar--chat" data-initial="?">?</span>
+        <div class="chat-head-copy">
+          <h2 id="chatTitle">Chat</h2>
+          <p id="chatStatus" class="chat-status">Loading…</p>
+        </div>
+        <span id="chatPriceBadge" class="badge">Free chat</span>
+        <button id="chatClose" class="icon-btn" type="button" aria-label="Close chat">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </header>
+
+      <div id="chatWarning" class="chat-warning" hidden>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 17h.01"/></svg>
+        <span id="chatWarningText"></span>
+      </div>
+
+      <div id="chatMessages" class="chat-messages" aria-live="polite" aria-label="Conversation">
+        <div id="chatLoading" class="chat-loading">
+          <div class="skeleton skeleton-line"></div>
+          <div class="skeleton skeleton-line skeleton-line--short"></div>
+          <div class="skeleton skeleton-line"></div>
+        </div>
+        <div id="chatEmpty" class="chat-empty" hidden>
+          <div class="chat-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <p id="chatEmptyTitle">Start the conversation.</p>
+          <span id="chatEmptyText">A friendly hello goes a long way.</span>
+        </div>
+        <div id="chatList" class="chat-list"></div>
+      </div>
+
+      <p id="chatError" class="chat-error" role="alert" hidden></p>
+
+      <div id="chatComposer" class="chat-composer">
+        <div id="chatAttachmentPreview" class="chat-attach-preview" hidden></div>
+        <div id="chatEmojiPicker" class="chat-emoji-picker" hidden aria-label="Emoji picker">
+          <div class="chat-emoji-head">
+            <span>Pick an emoji</span>
+            <button id="chatEmojiClose" class="icon-btn icon-btn--tiny" type="button" aria-label="Close emoji picker">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <div id="chatEmojiGrid" class="chat-emoji-grid" role="listbox" aria-label="Emojis"></div>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <label class="sr-only" for="chatInput">Message</label>
+          <div class="chat-tools">
+            <button id="chatEmojiBtn" class="sx-icon-btn" type="button" aria-label="Add emoji" aria-expanded="false" aria-controls="chatEmojiPicker">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg>
+            </button>
+            <button id="chatImageBtn" class="sx-icon-btn" type="button" aria-label="Send image">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="9.5" r="1.2"/><path d="m21 16-5.2-5.2a1 1 0 0 0-1.42 0L5 20"/></svg>
+            </button>
+            <button id="chatVoiceBtn" class="sx-icon-btn" type="button" aria-label="Record voice note" aria-pressed="false">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 18v4"/></svg>
+            </button>
+            <input id="chatImageInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden />
+          </div>
+          <div class="composer-row">
+            <textarea id="chatInput" rows="1" maxlength="1000" placeholder="Write a message…" autocomplete="off"></textarea>
+            <button id="chatSend" class="chat-send sx-send-btn" type="submit" aria-label="Send message">
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
+            </button>
+          </div>
+        </form>
+        <p id="chatComposerHint" class="chat-composer-hint" aria-live="polite"></p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============================================================
+       CALL CONFIRMATION
+  ============================================================= -->
+  <div id="confirmModal" class="modal-wrap" hidden>
+    <div id="confirmBackdrop" class="modal-backdrop" aria-hidden="true"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <button id="confirmClose" class="icon-btn modal-close" type="button" aria-label="Close">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <div class="confirm-avatar-wrap">
+        <span id="confirmAvatar" class="avatar avatar--confirm" data-initial="?">?</span>
+        <span class="confirm-verified" title="Verified creator">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>
+        </span>
+      </div>
+      <p class="eyebrow">Video call</p>
+      <h2 id="confirmTitle">Call</h2>
+      <p id="confirmMeta" class="muted confirm-meta">Verified creator</p>
+
+      <dl class="confirm-facts">
+        <div>
+          <dt>Call price</dt>
+          <dd id="confirmRate">—</dd>
+        </div>
+        <div>
+          <dt>Chat</dt>
+          <dd id="confirmChat">—</dd>
+        </div>
+        <div>
+          <dt>Your balance</dt>
+          <dd id="confirmBalance">—</dd>
+        </div>
+      </dl>
+
+      <p id="confirmWarning" class="confirm-warning" hidden></p>
+      <p id="confirmError" class="form-msg" role="alert" hidden></p>
+
+      <div class="modal-actions">
+        <button id="confirmCancel" class="btn btn--quiet" type="button">Not now</button>
+        <button id="confirmStart" class="btn btn--primary" type="button">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="m15 10 7-4v12l-7-4z"/></svg>
+          Start video call
+        </button>
+      </div>
+      <p class="fine-print">Billing starts when the creator answers. You can end the call at any time.</p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       18+ AGE CONFIRMATION (required before using the app)
+  ============================================================= -->
+  <div id="ageGate" class="modal-wrap age-gate" hidden>
+    <div class="modal-backdrop age-gate-backdrop" aria-hidden="true"></div>
+    <div class="modal age-gate-modal" role="dialog" aria-modal="true" aria-labelledby="ageGateTitle" aria-describedby="ageGateDesc">
+      <div class="age-gate-mark" aria-hidden="true">
+        <span class="age-gate-badge">18+</span>
+        <span class="brand-word">seuxhub<span class="brand-dot">.</span></span>
+      </div>
+      <p class="eyebrow">Before you enter</p>
+      <h2 id="ageGateTitle">This space is for adults.</h2>
+      <p id="ageGateDesc" class="muted age-gate-copy">Seuxhub includes live video and private chat between adults. Please confirm you are 18 or older to continue.</p>
+
+      <div class="age-gate-points">
+        <div class="age-gate-point"><span class="age-gate-dot" aria-hidden="true"></span><span>Only real, verified creators</span></div>
+        <div class="age-gate-point"><span class="age-gate-dot" aria-hidden="true"></span><span>Respectful, private conversations</span></div>
+        <div class="age-gate-point"><span class="age-gate-dot" aria-hidden="true"></span><span>You can leave at any time</span></div>
+      </div>
+
+      <p id="ageGateError" class="form-msg is-error" role="alert" hidden></p>
+
+      <div class="modal-actions age-gate-actions">
+        <button id="ageGateLeave" class="btn btn--quiet sx-u-btn sx-u-btn--ghost" type="button">
+          <span class="sx-u-btn__label">I’m under 18</span>
+        </button>
+        <button id="ageGateConfirm" class="btn btn--primary sx-u-btn sx-u-btn--primary" type="button">
+          <span class="sx-u-btn__label">I am 18 or older</span>
+          <span class="sx-u-btn__ink" aria-hidden="true"></span>
+        </button>
+      </div>
+      <p class="fine-print">By continuing you confirm you are at least 18 years old and agree to use Seuxhub respectfully.</p>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

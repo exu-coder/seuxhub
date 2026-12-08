@@ -1,0 +1,27 @@
+# Seuxhub
+
+> Seuxhub is a live video chat and social platform for meeting new people through random matching, live chat, and social discovery.
+
+Seuxhub helps people connect across countries with real-time video chat and social features. It is designed for casual conversations, making new friends, and discovering people worldwide.
+
+## Key Pages
+
+- [Home](https://sexyog.pages.dev/): Main landing page and entry point to Seuxhub.
+- [List](https://sexyog.pages.dev/list): Browse and discover people on the platform.
+- [Random Match](https://sexyog.pages.dev/random): Start a random match to meet someone new.
+- [Live Chat](https://sexyog.pages.dev/live-chat): Live video chat experience.
+- [About](https://sexyog.pages.dev/about): Information about Seuxhub.
+- [Customer Service](https://sexyog.pages.dev/customer-service): Support and help resources.
+
+## Product Areas
+
+- **Live video chat**: Real-time video conversations with people around the world.
+- **Random match**: Quickly connect with new people through random matching.
+- **Social discovery/chat**: Discover profiles and connect through social/chat features.
+
+## Policies
+
+- [Privacy Policy](https://sexyog.pages.dev/privacy)
+- [Terms of Service](https://sexyog.pages.dev/terms)
+- [Cookie Policy](https://sexyog.pages.dev/cookie-policy)
+- [Children Safety](https://sexyog.pages.dev/children-safety)

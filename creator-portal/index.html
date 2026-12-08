@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seuxhub Creator Program</title>
+  <meta name="description" content="Apply as a verified female creator on Seuxhub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">
+        <div class="mark">S</div>
+        <div>
+          <p class="eyebrow">Seuxhub</p>
+          <h1>Creator Program</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="logoutBtn" class="ghost-btn hidden" type="button">Logout</button>
+      </div>
+    </header>
+
+    <section class="hero card">
+      <div class="hero-copy">
+        <p class="pill">Female creators only</p>
+        <h2>Build your creator profile.<br><span class="accent">Get verified. Earn from real calls.</span></h2>
+        <p class="muted hero-lead">Seuxhub creators receive calls and messages from male users. Set your own pricing, pass admin verification, and redeem earned coins to money via bKash, Nagad, or Rocket.</p>
+        <div class="trust-row">
+          <span class="trust-item">Manual admin verification</span>
+          <span class="trust-item">70% creator earnings</span>
+          <span class="trust-item">Min withdraw 50 coins</span>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">70%</span><span class="stat-label">Creator share</span></div>
+        <div class="stat"><span class="stat-num">30%</span><span class="stat-label">Platform share</span></div>
+        <div class="stat"><span class="stat-num">50</span><span class="stat-label">Min withdraw (coins)</span></div>
+      </div>
+    </section>
+
+    <section id="authCard" class="card">
+      <div class="tabs">
+        <button class="tab active" data-tab="login">Login</button>
+        <button class="tab" data-tab="register">Register</button>
+      </div>
+      <form id="loginForm" class="form">
+        <label>Email <input name="email" type="email" required placeholder="you@example.com" /></label>
+        <label>Password <input name="password" type="password" required placeholder="Password" /></label>
+        <button class="primary-btn" type="submit">Login</button>
+      </form>
+      <form id="registerForm" class="form hidden">
+        <label>Name <input name="name" type="text" required placeholder="Your name" /></label>
+        <label>Email <input name="email" type="email" required placeholder="you@example.com" /></label>
+        <label>Password <input name="password" type="password" required minlength="6" placeholder="Min 6 characters" /></label>
+        <label>Gender
+          <select name="gender" required>
+            <option value="female" selected>Female</option>
+          </select>
+        </label>
+        <p class="hint">Creator program is only for female creators.</p>
+        <button class="primary-btn" type="submit">Create account</button>
+      </form>
+      <p id="authMsg" class="msg"></p>
+    </section>
+
+    <section id="appCard" class="card hidden">
+      <div class="card-head">
+        <div>
+          <p class="pill soft">Creator dashboard</p>
+          <h3 id="welcomeTitle">Welcome</h3>
+          <p id="statusLine" class="muted">Loading status...</p>
+        </div>
+        <div id="statusBadge" class="badge">Not applied</div>
+      </div>
+
+      <div class="dash-tabs" id="dashTabs">
+        <button class="dash-tab active" data-dash-page="verification" type="button">Verification</button>
+        <button class="dash-tab" data-dash-page="withdraw" type="button">Withdraw</button>
+        <button class="dash-tab" data-dash-page="profile" type="button">Profile &amp; pricing</button>
+        <button class="dash-tab" data-dash-page="calls" type="button">Calls</button>
+      </div>
+
+      <div id="dash-page-verification" class="dash-page">
+        <div class="grid single">
+          <form id="applyForm" class="form panel">
+            <h4>Verification application</h4>
+            <p class="hint">Submit your real photo and voice for human verification. Only admin can approve.</p>
+            <label>Display name <input name="displayName" type="text" required placeholder="Public name" /></label>
+            <label>Age <input name="age" type="number" min="18" max="80" required placeholder="18+" /></label>
+            <label>Country <input name="country" type="text" placeholder="Country" /></label>
+            <label>Bio <textarea name="bio" rows="3" placeholder="Short bio"></textarea></label>
+            <label>Photo (face verification)
+              <input id="photoInput" name="photo" type="file" accept="image/*" required />
+            </label>
+            <div class="preview-row">
+              <img id="photoPreview" class="photo-preview hidden" alt="Photo preview" />
+            </div>
+            <label>Voice (voice verification)
+              <input id="voiceInput" name="voice" type="file" accept="audio/*" />
+            </label>
+            <div class="voice-controls">
+              <button id="recordBtn" class="ghost-btn" type="button">Record voice</button>
+              <button id="stopRecordBtn" class="ghost-btn" type="button" disabled>Stop</button>
+              <span id="recordState" class="hint">Or upload an audio file.</span>
+            </div>
+            <audio id="voicePreview" class="voice-preview hidden" controls></audio>
+            <button class="primary-btn" type="submit">Submit for verification</button>
+            <p id="applyMsg" class="msg"></p>
+          </form>
+
+          <div class="panel info-panel">
+            <h4>How it works</h4>
+            <ul class="steps">
+              <li><span>1</span> Create account / login.</li>
+              <li><span>2</span> Submit photo + voice for female verification.</li>
+              <li><span>3</span> Admin reviews and approves.</li>
+              <li><span>4</span> Male users can random-match/call you.</li>
+              <li><span>5</span> You earn 70% of tokens per minute (30% platform).</li>
+            </ul>
+            <div class="note-box">
+              <p><strong>Rules</strong></p>
+              <p class="hint">Only female creators can be verified. Male users call female creators. Female creators do not call male users.</p>
+            </div>
+            <div class="note-box">
+              <p><strong>Earnings</strong></p>
+              <p id="earningsLine" class="hint">Total earned: 0 tokens</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="dash-page-withdraw" class="dash-page hidden">
+        <div class="panel" id="withdrawPanel">
+          <h4>Redeem coins / Withdraw money</h4>
+          <p class="hint">You earn coins from users (video call/chat). Redeem coins to money. We send money to your bKash/Nagad/Rocket after admin review.</p>
+          <div class="note-box" style="margin-top:0">
+            <p><strong>Available balance:</strong> <span id="walletBalance">0</span> coins</p>
+            <p class="hint" id="withdrawHint">Minimum withdraw: 50 coins.</p>
+          </div>
+          <form id="withdrawForm" class="form" style="margin-top:14px">
+            <label>Method
+              <select name="method">
+                <option value="bkash">bKash</option>
+                <option value="nagad">Nagad</option>
+                <option value="rocket">Rocket</option>
+              </select>
+            </label>
+            <label>Account number <input name="accountNumber" type="text" required placeholder="01XXXXXXXXX" /></label>
+            <label>Account name <input name="accountName" type="text" placeholder="Account holder name" /></label>
+            <label>Coins to redeem (min 50) <input name="coins" type="number" min="50" step="1" required placeholder="50" /></label>
+            <button class="primary-btn" type="submit">Request withdraw</button>
+            <p id="withdrawMsg" class="msg"></p>
+          </form>
+          <div style="margin-top:16px">
+            <h4 style="margin-bottom:8px">Withdraw requests</h4>
+            <div id="withdrawList" class="hint">No requests yet.</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="dash-page-calls" class="dash-page hidden">
+        <div class="panel calls-panel" id="callsPanel">
+          <div class="calls-head">
+            <div>
+              <p class="pill soft">Live calls</p>
+              <h4 class="profile-title">Receive calls</h4>
+              <p class="hint">Go online to receive incoming video calls from male users. You earn 70% of your per-minute rate while the call is active.</p>
+            </div>
+            <div id="callsControls" class="hidden">
+              <button id="onlineToggle" class="online-toggle" type="button" aria-pressed="false">
+                <span class="online-dot"></span>
+                <span id="onlineLabel">Offline</span>
+              </button>
+            </div>
+          </div>
+
+          <p id="callsLocked" class="calls-locked">Verification required to receive calls. Submit your photo and voice, then wait for admin approval.</p>
+
+          <div id="callsBody" class="hidden">
+            <div class="calls-state-row">
+              <span id="callsStateDot" class="state-dot"></span>
+              <span id="callsStateText" class="hint">Offline. Go online to receive calls.</span>
+            </div>
+
+            <div id="incomingWrap" class="incoming-wrap hidden"></div>
+
+            <p id="callsIdle" class="hint calls-idle">Go online to start receiving calls.</p>
+
+            <div id="activeCall" class="active-call hidden">
+              <div class="video-stage">
+                <video id="remoteVideo" class="remote-video" autoplay playsinline></video>
+                <div id="remotePlaceholder" class="video-placeholder">Connecting…</div>
+                <video id="localVideo" class="local-video hidden" autoplay playsinline muted></video>
+              </div>
+              <div class="call-bar">
+                <div class="call-metrics">
+                  <div class="metric">
+                    <span class="metric-label">Duration</span>
+                    <span id="callTimer" class="metric-value">00:00</span>
+                  </div>
+                  <div class="metric">
+                    <span class="metric-label">Earning (est.)</span>
+                    <span id="callEarnings" class="metric-value earn">0 coins</span>
+                  </div>
+                  <div class="metric">
+                    <span class="metric-label">Rate</span>
+                    <span id="callRate" class="metric-value">0/min</span>
+                  </div>
+                </div>
+                <button id="hangupBtn" class="end-btn" type="button">End call</button>
+              </div>
+              <p id="callPeer" class="hint call-peer"></p>
+            </div>
+
+            <p id="callsMsg" class="msg"></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="dash-page-profile" class="dash-page hidden">
+        <div class="panel profile-panel" id="profilePanel">
+          <div class="profile-panel-head">
+            <div>
+              <p class="pill soft">Profile &amp; pricing</p>
+              <h4 class="profile-title">Your rates &amp; profile</h4>
+              <p class="hint">Set how much male users pay to call or chat with you. You can update this anytime without re-submitting verification.</p>
+            </div>
+          </div>
+          <form id="profileForm" class="form profile-form">
+            <div class="profile-grid">
+              <label>Display name <input name="displayName" type="text" placeholder="Public name" /></label>
+              <label>Age <input name="age" type="number" min="18" max="80" placeholder="18+" /></label>
+              <label>Country <input name="country" type="text" placeholder="Country" /></label>
+              <label class="span-2">Bio <textarea name="bio" rows="3" placeholder="Short bio"></textarea></label>
+            </div>
+
+            <div class="pricing-block">
+              <div class="pricing-block-head">
+                <h4>Pricing</h4>
+                <p class="hint">Prices are in tokens/coins. Changes apply to new calls and new chats.</p>
+              </div>
+              <div class="profile-grid">
+                <label>Video call price (tokens per minute)
+                  <input id="callRatePerMinute" name="callRatePerMinute" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 10" />
+                  <span class="field-hint">Male users pay this per minute for a video call. You receive <strong>70%</strong>, platform receives <strong>30%</strong>.</span>
+                </label>
+
+                <div class="field-group">
+                  <label for="chatPricingEnabled">Chat pricing</label>
+                  <select id="chatPricingEnabled" name="chatPricingEnabled">
+                    <option value="false">Free chat</option>
+                    <option value="true">Paid chat (charge to start)</option>
+                  </select>
+                  <span class="field-hint">Choose whether users can start a chat with you for free or for a one-time price.</span>
+                </div>
+
+                <label id="chatPriceWrap">Chat start price (tokens)
+                  <input id="chatPrice" name="chatPrice" type="number" min="0" step="1" inputmode="numeric" placeholder="e.g. 15" />
+                  <span class="field-hint">Charged once when a user starts a new chat with you. Example: 15 coins to start chat.</span>
+                </label>
+
+                <label>Image unlock price (tokens per photo)
+                  <input id="imagePrice" name="imagePrice" type="number" min="0" step="1" inputmode="numeric" placeholder="0 = free" />
+                  <span class="field-hint">Viewers pay this once to unlock a photo you send. Leave 0 = free to see. You can change it per photo too.</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <button class="primary-btn" type="submit">Save profile &amp; pricing</button>
+              <p id="profileMsg" class="msg"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer muted">© Seuxhub Creator Program</footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>

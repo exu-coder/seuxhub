@@ -1,0 +1,207 @@
+/* Standalone 18+ confirmation. Button shine adapted from Uiverse.io (MIT). */
+.sx-age-locked {
+  overflow: hidden !important;
+}
+
+.sx-age-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background:
+    radial-gradient(760px 520px at 50% -20%, rgba(230, 74, 90, 0.22), transparent 62%),
+    radial-gradient(720px 520px at 100% 110%, rgba(59, 107, 255, 0.16), transparent 64%),
+    rgba(13, 13, 19, 0.96);
+  color: #14151d;
+  font-family: Georgia, "Times New Roman", serif;
+  animation: sxAgeIn 0.28s ease both;
+}
+
+.sx-age-gate,
+.sx-age-gate *,
+.sx-age-gate *::before,
+.sx-age-gate *::after {
+  box-sizing: border-box;
+}
+
+.sx-age-gate-card {
+  width: min(540px, 100%);
+  padding: 32px;
+  border: 1px solid rgba(20, 21, 29, 0.12);
+  border-radius: 28px;
+  background: #fffdf9;
+  box-shadow: 0 50px 110px -42px rgba(0, 0, 0, 0.72);
+}
+
+.sx-age-gate-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.sx-age-gate-top strong {
+  font-size: 25px;
+  letter-spacing: -0.025em;
+}
+
+.sx-age-gate-badge {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #e64a5a 0 52%, #3b6bff 52% 100%);
+  color: #fff;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.sx-age-gate-eyebrow {
+  margin: 0 0 8px;
+  color: #6f6a64;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sx-age-gate h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.sx-age-gate p {
+  line-height: 1.55;
+}
+
+.sx-age-gate-card > p:not(.sx-age-gate-eyebrow) {
+  color: #6f6a64;
+  font-size: 14.5px;
+}
+
+.sx-age-gate-card > p#seuxAgeGateDesc {
+  margin: 12px 0 0;
+}
+
+.sx-age-gate-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0;
+}
+
+.sx-age-gate-points span {
+  padding: 7px 11px;
+  border: 1px solid rgba(20, 21, 29, 0.12);
+  border-radius: 999px;
+  background: #fbf7f0;
+  color: #2a2b35;
+  font-size: 12.5px;
+}
+
+.sx-age-gate-actions {
+  display: grid;
+  grid-template-columns: 0.9fr 1.35fr;
+  gap: 10px;
+}
+
+.sx-age-gate-actions button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 54px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.sx-age-gate-ghost {
+  border: 1px solid rgba(20, 21, 29, 0.22);
+  background: transparent;
+  color: #14151d;
+}
+
+.sx-age-gate-ghost:hover {
+  border-color: #14151d;
+  background: rgba(20, 21, 29, 0.035);
+  transform: translateY(-1px);
+}
+
+.sx-age-gate-primary {
+  border: 0;
+  background: #e64a5a;
+  color: #fff;
+  box-shadow: 0 14px 30px -18px rgba(230, 74, 90, 0.95);
+}
+
+.sx-age-gate-primary span {
+  position: relative;
+  z-index: 1;
+}
+
+.sx-age-gate-primary i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #c93344;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: all 0.75s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.sx-age-gate-primary:hover {
+  background: #c93344;
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 5px rgba(230, 74, 90, 0.16), 0 18px 34px -18px rgba(230, 74, 90, 0.9);
+}
+
+.sx-age-gate-primary:hover i {
+  width: 320px;
+  height: 320px;
+  opacity: 1;
+}
+
+.sx-age-gate-actions button:active {
+  transform: scale(0.97);
+}
+
+.sx-age-gate-actions button:focus-visible {
+  outline: 3px solid rgba(59, 107, 255, 0.62);
+  outline-offset: 3px;
+}
+
+.sx-age-gate-fine {
+  margin: 14px 0 0;
+  color: #6f6a64;
+  font-size: 11.5px;
+  text-align: left;
+}
+
+@keyframes sxAgeIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 480px) {
+  .sx-age-gate-card { padding: 26px 20px; }
+  .sx-age-gate-actions { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-age-gate,
+  .sx-age-gate-actions button,
+  .sx-age-gate-primary i { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
